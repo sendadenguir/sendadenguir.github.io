@@ -1,0 +1,1421 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio - Étudiante en Ingénierie Informatique</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #00d9ff;
+            --secondary: #ff006e;
+            --accent: #8338ec;
+            --dark: #0a0e27;
+            --darker: #050816;
+            --light: #f8f9fa;
+            --gray: #6c757d;
+            --gradient: linear-gradient(135deg, var(--accent) 0%, var(--primary) 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: var(--darker);
+            color: var(--light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Language Switcher */
+        .language-switcher {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        .lang-btn {
+            background: rgba(131, 56, 236, 0.2);
+            border: 1px solid var(--primary);
+            color: var(--light);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+        }
+
+        .lang-btn:hover {
+            background: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .lang-btn.active {
+            background: var(--gradient);
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 14, 39, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1.5rem 5%;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(0, 217, 255, 0.1);
+            animation: slideDown 0.5s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        nav .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-right {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+        }
+
+        nav a {
+            color: var(--light);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gradient);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Mobile Menu */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--light);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 8rem 5% 4rem;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(131, 56, 236, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(0, 217, 255, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 40% 20%, rgba(255, 0, 110, 0.1) 0%, transparent 50%);
+            animation: pulse 10s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.6; }
+        }
+
+        .hero-content {
+            max-width: 1400px;
+            position: relative;
+            z-index: 1;
+            animation: fadeInUp 1s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h1 {
+            font-size: 4.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .gradient-text {
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.4rem;
+            color: var(--gray);
+            margin-bottom: 2rem;
+            max-width: 600px;
+        }
+
+        .typing-text {
+            font-size: 1.8rem;
+            color: var(--primary);
+            font-weight: 600;
+            margin: 1rem 0;
+            min-height: 2.5rem;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-block;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: var(--gradient);
+            color: var(--light);
+            box-shadow: 0 10px 30px rgba(131, 56, 236, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(131, 56, 236, 0.5);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--light);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 217, 255, 0.3);
+        }
+
+        /* Section Styling */
+        section {
+            padding: 6rem 5%;
+            position: relative;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 4rem;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: var(--gradient);
+            border-radius: 2px;
+        }
+
+        /* About Section */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-text h3 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+        }
+
+        .about-text p {
+            font-size: 1.1rem;
+            color: var(--gray);
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .about-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 1.5rem;
+            background: rgba(131, 56, 236, 0.1);
+            border-radius: 15px;
+            border: 1px solid rgba(131, 56, 236, 0.2);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            display: block;
+        }
+
+        .stat-label {
+            color: var(--gray);
+            margin-top: 0.5rem;
+        }
+
+        .about-image {
+            position: relative;
+            text-align: center;
+        }
+
+        .profile-placeholder {
+            width: 350px;
+            height: 350px;
+            background: var(--gradient);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 8rem;
+            margin: 0 auto;
+            box-shadow: 0 20px 60px rgba(131, 56, 236, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .profile-placeholder::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            animation: shine 3s infinite;
+        }
+
+        @keyframes shine {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Education Section */
+        .education-timeline {
+            position: relative;
+            padding: 2rem 0;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .education-item {
+            position: relative;
+            margin-bottom: 3rem;
+            padding-left: 3rem;
+        }
+
+        .education-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 20px;
+            height: 20px;
+            background: var(--primary);
+            border-radius: 50%;
+            box-shadow: 0 0 20px var(--primary);
+        }
+
+        .education-item::after {
+            content: '';
+            position: absolute;
+            left: 9px;
+            top: 20px;
+            width: 2px;
+            height: calc(100% + 1rem);
+            background: var(--gradient);
+        }
+
+        .education-item:last-child::after {
+            display: none;
+        }
+
+        .education-content {
+            background: rgba(131, 56, 236, 0.1);
+            padding: 2rem;
+            border-radius: 15px;
+            border: 1px solid rgba(131, 56, 236, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .education-content:hover {
+            transform: translateX(10px);
+            border-color: var(--primary);
+            box-shadow: 0 10px 30px rgba(131, 56, 236, 0.3);
+        }
+
+        .education-date {
+            display: inline-block;
+            background: var(--gradient);
+            color: var(--light);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .education-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+
+        .education-content h4 {
+            color: var(--gray);
+            margin-bottom: 1rem;
+            font-weight: 500;
+        }
+
+        .education-content p {
+            color: var(--light);
+            line-height: 1.8;
+        }
+
+        /* Skills Section */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .skill-card {
+            background: rgba(131, 56, 236, 0.1);
+            padding: 2.5rem;
+            border-radius: 20px;
+            border: 1px solid rgba(131, 56, 236, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+            box-shadow: 0 20px 40px rgba(131, 56, 236, 0.3);
+        }
+
+        .skill-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+        }
+
+        .tag {
+            background: rgba(0, 217, 255, 0.2);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            border: 1px solid var(--primary);
+            transition: all 0.3s ease;
+        }
+
+        .tag:hover {
+            background: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        /* Projects Section */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .project-card {
+            background: rgba(131, 56, 236, 0.1);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid rgba(131, 56, 236, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(131, 56, 236, 0.4);
+        }
+
+        .project-image {
+            height: 200px;
+            background: var(--gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-image::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, transparent, rgba(0, 0, 0, 0.3));
+        }
+
+        .project-content {
+            padding: 2rem;
+        }
+
+        .project-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .project-content p {
+            color: var(--gray);
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .tech-tag {
+            background: rgba(0, 217, 255, 0.2);
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.85rem;
+            border: 1px solid var(--primary);
+        }
+
+        .project-links {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .project-link {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .project-link:hover {
+            color: var(--light);
+            transform: translateX(5px);
+        }
+
+        /* Services Section */
+        #services {
+            background: rgba(131, 56, 236, 0.05);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .service-card {
+            background: rgba(10, 14, 39, 0.8);
+            padding: 3rem 2rem;
+            border-radius: 20px;
+            border: 1px solid rgba(131, 56, 236, 0.2);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+            box-shadow: 0 20px 40px rgba(131, 56, 236, 0.3);
+        }
+
+        .service-icon {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .service-card p {
+            color: var(--gray);
+            line-height: 1.8;
+        }
+
+        /* Contact Section */
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .contact-item {
+            background: rgba(131, 56, 236, 0.1);
+            padding: 2rem;
+            border-radius: 15px;
+            border: 1px solid rgba(131, 56, 236, 0.2);
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .contact-item:hover {
+            transform: translateX(10px);
+            border-color: var(--primary);
+        }
+
+        .contact-item span:first-child {
+            font-size: 2rem;
+        }
+
+        .contact-item span:last-child {
+            color: var(--gray);
+            font-size: 1.1rem;
+        }
+
+        .contact-item a {
+            color: var(--gray);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .contact-item a:hover {
+            color: var(--primary);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--darker);
+            padding: 3rem 5%;
+            text-align: center;
+            border-top: 1px solid rgba(0, 217, 255, 0.1);
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .social-links a {
+            width: 50px;
+            height: 50px;
+            background: rgba(131, 56, 236, 0.2);
+            border: 1px solid var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .social-links a:hover {
+            background: var(--primary);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 217, 255, 0.3);
+        }
+
+        footer p {
+            color: var(--gray);
+        }
+
+        /* Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Download CV Button */
+        .cv-download {
+            background: rgba(255, 0, 110, 0.2);
+            border: 2px solid var(--secondary);
+            color: var(--light);
+        }
+
+        .cv-download:hover {
+            background: var(--secondary);
+            box-shadow: 0 10px 30px rgba(255, 0, 110, 0.3);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 968px) {
+            .hero h1 {
+                font-size: 3rem;
+            }
+
+            .section-title {
+                font-size: 2.5rem;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            nav ul {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p,
+            .typing-text {
+                font-size: 1.2rem;
+            }
+
+            .about-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .profile-placeholder {
+                width: 250px;
+                height: 250px;
+                font-size: 5rem;
+            }
+
+            .projects-grid,
+            .skills-grid,
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <div class="logo" data-i18n="nav.logo">Portfolio</div>
+            <div class="nav-right">
+                <button class="mobile-menu-btn">☰</button>
+                <ul>
+                    <li><a href="#accueil" data-i18n="nav.home">Accueil</a></li>
+                    <li><a href="#apropos" data-i18n="nav.about">À propos</a></li>
+                    <li><a href="#formation" data-i18n="nav.education">Formation</a></li>
+                    <li><a href="#competences" data-i18n="nav.skills">Compétences</a></li>
+                    <li><a href="#projets" data-i18n="nav.projects">Projets</a></li>
+                    <li><a href="#services" data-i18n="nav.services">Services</a></li>
+                    <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
+                </ul>
+                <div class="language-switcher">
+                    <button class="lang-btn active" onclick="changeLanguage('fr')">🇫🇷 FR</button>
+                    <button class="lang-btn" onclick="changeLanguage('en')">🇬🇧 EN</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="accueil" class="hero">
+        <div class="hero-content">
+            <h1>
+                <span data-i18n="hero.greeting">Bonjour, je suis</span><br>
+                <span class="gradient-text" data-i18n="hero.title">Étudiante en Ingénierie</span>
+            </h1>
+            <p class="typing-text" data-i18n="hero.subtitle">💻 Développeuse Web passionnée</p>
+            <p data-i18n="hero.description">Étudiante en 1ère année cycle ingénieur informatique à IT Business School, je conçois des solutions digitales innovantes et performantes. Passionnée par le développement web et les nouvelles technologies.</p>
+            <div class="cta-buttons">
+                <a href="#projets" class="btn btn-primary" data-i18n="hero.btn1">Voir mon projet</a>
+                <a href="#contact" class="btn btn-secondary" data-i18n="hero.btn2">Me contacter</a>
+                <a href="javascript:void(0)" class="btn cv-download" onclick="downloadCV()"><span data-i18n="hero.btn3">📄 Télécharger mon CV</span></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="apropos">
+        <div class="container">
+            <h2 class="section-title fade-in" data-i18n="about.title">À propos de moi</h2>
+            <div class="about-content">
+                <div class="about-text fade-in">
+                    <h3 data-i18n="about.subtitle">Une développeuse passionnée et créative</h3>
+                    <p data-i18n="about.p1">Actuellement en 1ère année du cycle ingénieur informatique à IT Business School, je me spécialise dans le développement web full stack. Ma passion pour la technologie m'a amenée à explorer divers domaines de l'informatique, du développement front-end au back-end, en passant par le design UI/UX.</p>
+                    <p data-i18n="about.p2">Diplômée du baccalauréat scientifique, j'ai choisi de poursuivre mes études en ingénierie informatique pour transformer ma passion en expertise professionnelle. Je suis constamment à la recherche de nouveaux défis techniques et j'aime créer des applications web modernes, intuitives et performantes.</p>
+                    <p data-i18n="about.p3">Autonome, rigoureuse et toujours curieuse d'apprendre, je suis prête à contribuer à des projets innovants et à relever de nouveaux défis professionnels dans le domaine du développement web.</p>
+                    <div class="about-stats">
+                        <div class="stat-item fade-in">
+                            <span class="stat-number">1ère</span>
+                            <span class="stat-label" data-i18n="about.stat1">Année Cycle Ingénieur</span>
+                        </div>
+                        <div class="stat-item fade-in">
+                            <span class="stat-number">1</span>
+                            <span class="stat-label" data-i18n="about.stat2">Projet réalisé</span>
+                        </div>
+                        <div class="stat-item fade-in">
+                            <span class="stat-number">8+</span>
+                            <span class="stat-label" data-i18n="about.stat3">Technologies maîtrisées</span>
+                        </div>
+                        <div class="stat-item fade-in">
+                            <span class="stat-number">100%</span>
+                            <span class="stat-label" data-i18n="about.stat4">Motivation</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-image fade-in">
+                    <div class="profile-placeholder">👩‍💻</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="formation">
+        <div class="container">
+            <h2 class="section-title fade-in" data-i18n="education.title">Mon Parcours</h2>
+            <div class="education-timeline">
+                <div class="education-item fade-in">
+                    <div class="education-content">
+                        <span class="education-date" data-i18n="education.date1">2025 - En cours</span>
+                        <h3 data-i18n="education.degree1">🎓 Cycle Ingénieur Informatique - 1ère année</h3>
+                        <h4 data-i18n="education.school1">IT Business School - Tunisie</h4>
+                        <p data-i18n="education.desc1">Formation complète en génie logiciel, développement web, bases de données, algorithmes et structures de données. Apprentissage des technologies modernes et participation à des projets collaboratifs pour développer des solutions innovantes.</p>
+                    </div>
+                </div>
+
+                <div class="education-item fade-in">
+                    <div class="education-content">
+                        <span class="education-date" data-i18n="education.date2">2023 - 2025</span>
+                        <h3 data-i18n="education.degree2">📚 Classe Préparatoire Intégrée en Informatique</h3>
+                        <h4 data-i18n="education.school2">IT Business School - Tunisie</h4>
+                        <p data-i18n="education.desc2">Formation intensive de 2 ans en mathématiques, algorithmique, programmation et sciences de l'ingénieur. Préparation aux études d'ingénierie avec apprentissage des fondamentaux de l'informatique et développement des compétences techniques.</p>
+                    </div>
+                </div>
+
+                <div class="education-item fade-in">
+                    <div class="education-content">
+                        <span class="education-date" data-i18n="education.date3">2023</span>
+                        <h3 data-i18n="education.degree3">🏆 Baccalauréat Scientifique</h3>
+                        <h4 data-i18n="education.school3">Section : Sciences</h4>
+                        <p data-i18n="education.desc3">Obtention du baccalauréat scientifique. Spécialisation en sciences qui a confirmé ma passion pour les domaines techniques et scientifiques, et m'a préparée pour les études d'ingénierie en informatique.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Compétences Section -->
+    <section id="competences">
+        <div class="container">
+            <h2 class="section-title fade-in" data-i18n="skills.title">Mes Compétences</h2>
+            <div class="skills-grid">
+                <div class="skill-card fade-in">
+                    <h3 data-i18n="skills.frontend">💻 Développement Front-End</h3>
+                    <div class="skill-tags">
+                        <span class="tag">HTML5</span>
+                        <span class="tag">CSS3</span>
+                        <span class="tag">JavaScript</span>
+                        <span class="tag">React.js</span>
+                        <span class="tag">Bootstrap</span>
+                        <span class="tag">Tailwind CSS</span>
+                    </div>
+                </div>
+                <div class="skill-card fade-in">
+                    <h3 data-i18n="skills.backend">⚙️ Développement Back-End</h3>
+                    <div class="skill-tags">
+                        <span class="tag">Node.js</span>
+                        <span class="tag">Express.js</span>
+                        <span class="tag">Python</span>
+                        <span class="tag">PHP</span>
+                        <span class="tag">Java</span>
+                    </div>
+                </div>
+                <div class="skill-card fade-in">
+                    <h3 data-i18n="skills.database">🗄️ Bases de Données</h3>
+                    <div class="skill-tags">
+                        <span class="tag">MySQL</span>
+                        <span class="tag">MongoDB</span>
+                        <span class="tag">Firebase</span>
+                        <span class="tag">SQL</span>
+                    </div>
+                </div>
+                <div class="skill-card fade-in">
+                    <h3 data-i18n="skills.design">🎨 Design & UI/UX</h3>
+                    <div class="skill-tags">
+                        <span class="tag">Figma</span>
+                        <span class="tag">Photoshop</span>
+                        <span class="tag">Responsive Design</span>
+                        <span class="tag">User Experience</span>
+                    </div>
+                </div>
+                <div class="skill-card fade-in">
+                    <h3 data-i18n="skills.tools">🛠️ Outils & Technologies</h3>
+                    <div class="skill-tags">
+                        <span class="tag">Git</span>
+                        <span class="tag">GitHub</span>
+                        <span class="tag">VS Code</span>
+                        <span class="tag">Linux</span>
+                        <span class="tag">API REST</span>
+                    </div>
+                </div>
+                <div class="skill-card fade-in">
+                    <h3 data-i18n="skills.other">📱 Autres Compétences</h3>
+                    <div class="skill-tags">
+                        <span class="tag">WordPress</span>
+                        <span class="tag">Responsive Design</span>
+                        <span class="tag">SEO</span>
+                        <span class="tag" data-i18n="skills.teamwork">Travail d'équipe</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projets Section -->
+    <section id="projets">
+        <div class="container">
+            <h2 class="section-title fade-in" data-i18n="projects.title">Mon Projet</h2>
+            <div class="projects-grid">
+                <div class="project-card fade-in">
+                    <div class="project-image" style="position: relative; height: 400px; overflow: hidden;">
+                        <img src="images/ecommerce-screenshot.png.png"  style="width: 100%; height: 100%; object-fit: cover;" id="project-screenshot">
+                    </div>
+                    <div class="project-content">
+                        <h3 data-i18n="projects.name">Plateforme E-commerce Full Stack</h3>
+                        <p data-i18n="projects.desc">Application e-commerce complète avec authentification, gestion des produits, panier d'achat, système de paiement Stripe, gestion des commandes, avis clients, et dashboard administrateur avec statistiques.</p>
+                        <div class="project-tech">
+                            <span class="tech-tag">React</span>
+                            <span class="tech-tag">Node.js</span>
+                            <span class="tech-tag">Express.js</span>
+                            <span class="tech-tag">MySQL</span>
+                            <span class="tech-tag">Stripe</span>
+                            <span class="tech-tag">JWT</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://github.com/sendadenguir/ecommerce-frontend" target="_blank" class="project-link">Frontend →</a>
+                            <a href="https://github.com/sendadenguir/ecommerce-backend" target="_blank" class="project-link">Backend →</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services">
+        <div class="container">
+            <h2 class="section-title fade-in" data-i18n="services.title">Services Proposés</h2>
+            <div class="services-grid">
+                <div class="service-card fade-in">
+                    <div class="service-icon">🌐</div>
+                    <h3 data-i18n="services.web">Développement Web</h3>
+                    <p data-i18n="services.web_desc">Création de sites web modernes, responsives et optimisés. Sites vitrine, portfolios, landing pages avec les dernières technologies web.</p>
+                </div>
+                <div class="service-card fade-in">
+                    <div class="service-icon">💻</div>
+                    <h3 data-i18n="services.app">Applications Web</h3>
+                    <p data-i18n="services.app_desc">Développement d'applications web sur mesure avec interfaces utilisateur intuitives et fonctionnalités modernes.</p>
+                </div>
+                <div class="service-card fade-in">
+                    <div class="service-icon">🎨</div>
+                    <h3 data-i18n="services.design">UI/UX Design</h3>
+                    <p data-i18n="services.design_desc">Conception d'interfaces modernes et intuitives centrées sur l'expérience utilisateur avec Figma.</p>
+                </div>
+                <div class="service-card fade-in">
+                    <div class="service-icon">📱</div>
+                    <h3 data-i18n="services.responsive">Responsive Design</h3>
+                    <p data-i18n="services.responsive_desc">Création de designs adaptatifs fonctionnant parfaitement sur tous les appareils (mobile, tablette, desktop).</p>
+                </div>
+                <div class="service-card fade-in">
+                    <div class="service-icon">🔧</div>
+                    <h3 data-i18n="services.maintenance">Maintenance & Support</h3>
+                    <p data-i18n="services.maintenance_desc">Amélioration des performances, correction de bugs et mise à jour de sites web existants.</p>
+                </div>
+                <div class="service-card fade-in">
+                    <div class="service-icon">🚀</div>
+                    <h3 data-i18n="services.freelance">Développement Freelance</h3>
+                    <p data-i18n="services.freelance_desc">Disponible pour des missions freelance et projets ponctuels en développement web.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="container">
+            <h2 class="section-title fade-in" data-i18n="contact.title">Contactez-moi</h2>
+            <div style="max-width: 800px; margin: 0 auto;">
+                <div class="contact-info fade-in">
+                    <div class="contact-item">
+                        <span>📧</span>
+                        <span><a href="/cdn-cgi/l/email-protection#2152444f454045444f4654485361464c40484d0f424e4c"><span class="__cf_email__" data-cfemail="a3d0c6cdc7c2c7c6cdc4d6cad1e3c4cec2cacf8dc0ccce">[sendadenguir@gmail.com]</span></a></span>
+                    </div>
+                    <div class="contact-item">
+                        <span>📱</span>
+                        <span><a href="tel:+21694576669">+216 94 576 669</a></span>
+                    </div>
+                    <div class="contact-item">
+                        <span>📍</span>
+                        <span data-i18n="contact.location">Nabeul, Tunisie</span>
+                    </div>
+                    <div class="contact-item">
+                        <span>💼</span>
+                        <span><a href="https://linkedin.com/in/denguir-senda-11b422280" target="_blank">LinkedIn</a></span>
+                    </div>
+                    <div class="contact-item">
+                        <span>💻</span>
+                        <span><a href="https://github.com/sendadenguir" target="_blank">GitHub</a></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="social-links">
+            <a href="https://github.com/sendadenguir" target="_blank" title="GitHub">💻</a>
+            <a href="https://linkedin.com/in/denguir-senda-11b422280" target="_blank" title="LinkedIn">💼</a>
+            <a href="https://twitter.com" target="_blank" title="Twitter">🐦</a>
+            <a href="https://instagram.com" target="_blank" title="Instagram">📸</a>
+        </div>
+        <p data-i18n="footer.copyright">&copy; 2026 Portfolio - Étudiante en Ingénierie Informatique @ IT Business School</p>
+        <p style="margin-top: 1rem; color: var(--gray); font-size: 0.9rem;" data-i18n="footer.made">
+            Conçu et développé avec 💜
+        </p>
+    </footer>
+
+    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+        // Translations
+        const translations = {
+            fr: {
+                nav: {
+                    logo: "Portfolio",
+                    home: "Accueil",
+                    about: "À propos",
+                    education: "Formation",
+                    skills: "Compétences",
+                    projects: "Projets",
+                    services: "Services",
+                    contact: "Contact"
+                },
+                hero: {
+                    greeting: "Bonjour, je suis",
+                    title: "Étudiante en Ingénierie",
+                    subtitle: "💻 Développeuse Web passionnée",
+                    description: "Étudiante en 1ère année cycle ingénieur informatique à IT Business School, je conçois des solutions digitales innovantes et performantes. Passionnée par le développement web et les nouvelles technologies.",
+                    btn1: "Voir mon projet",
+                    btn2: "Me contacter",
+                    btn3: "📄 Télécharger mon CV"
+                },
+                about: {
+                    title: "À propos de moi",
+                    subtitle: "Une développeuse passionnée et créative",
+                    p1: "Actuellement en 1ère année du cycle ingénieur informatique à IT Business School, je me spécialise dans le développement web full stack. Ma passion pour la technologie m'a amenée à explorer divers domaines de l'informatique, du développement front-end au back-end, en passant par le design UI/UX.",
+                    p2: "Diplômée du baccalauréat scientifique, j'ai choisi de poursuivre mes études en ingénierie informatique pour transformer ma passion en expertise professionnelle. Je suis constamment à la recherche de nouveaux défis techniques et j'aime créer des applications web modernes, intuitives et performantes.",
+                    p3: "Autonome, rigoureuse et toujours curieuse d'apprendre, je suis prête à contribuer à des projets innovants et à relever de nouveaux défis professionnels dans le domaine du développement web.",
+                    stat1: "Année Cycle Ingénieur",
+                    stat2: "Projet réalisé",
+                    stat3: "Technologies maîtrisées",
+                    stat4: "Motivation"
+                },
+                education: {
+                    title: "Mon Parcours",
+                    date1: "2025 - En cours",
+                    degree1: "🎓 Cycle Ingénieur Informatique - 1ère année",
+                    school1: "IT Business School - Tunisie",
+                    desc1: "Formation complète en génie logiciel, développement web, bases de données, algorithmes et structures de données. Apprentissage des technologies modernes et participation à des projets collaboratifs pour développer des solutions innovantes.",
+                    date2: "2023 - 2025",
+                    degree2: "📚 Classe Préparatoire Intégrée en Informatique",
+                    school2: "IT Business School - Tunisie",
+                    desc2: "Formation intensive de 2 ans en mathématiques, algorithmique, programmation et sciences de l'ingénieur. Préparation aux études d'ingénierie avec apprentissage des fondamentaux de l'informatique et développement des compétences techniques.",
+                    date3: "2023",
+                    degree3: "🏆 Baccalauréat Scientifique",
+                    school3: "Section : Sciences",
+                    desc3: "Obtention du baccalauréat scientifique. Spécialisation en sciences qui a confirmé ma passion pour les domaines techniques et scientifiques, et m'a préparée pour les études d'ingénierie en informatique."
+                },
+                skills: {
+                    title: "Mes Compétences",
+                    frontend: "💻 Développement Front-End",
+                    backend: "⚙️ Développement Back-End",
+                    database: "🗄️ Bases de Données",
+                    design: "🎨 Design & UI/UX",
+                    tools: "🛠️ Outils & Technologies",
+                    other: "📱 Autres Compétences",
+                    teamwork: "Travail d'équipe"
+                },
+                projects: {
+                    title: "Mon Projet",
+                    name: "Plateforme E-commerce Full Stack",
+                    desc: "Application e-commerce complète avec authentification, gestion des produits, panier d'achat, système de paiement Stripe, gestion des commandes, avis clients, et dashboard administrateur avec statistiques."
+                },
+                services: {
+                    title: "Services Proposés",
+                    web: "Développement Web",
+                    web_desc: "Création de sites web modernes, responsives et optimisés. Sites vitrine, portfolios, landing pages avec les dernières technologies web.",
+                    app: "Applications Web",
+                    app_desc: "Développement d'applications web sur mesure avec interfaces utilisateur intuitives et fonctionnalités modernes.",
+                    design: "UI/UX Design",
+                    design_desc: "Conception d'interfaces modernes et intuitives centrées sur l'expérience utilisateur avec Figma.",
+                    responsive: "Responsive Design",
+                    responsive_desc: "Création de designs adaptatifs fonctionnant parfaitement sur tous les appareils (mobile, tablette, desktop).",
+                    maintenance: "Maintenance & Support",
+                    maintenance_desc: "Amélioration des performances, correction de bugs et mise à jour de sites web existants.",
+                    freelance: "Développement Freelance",
+                    freelance_desc: "Disponible pour des missions freelance et projets ponctuels en développement web."
+                },
+                contact: {
+                    title: "Contactez-moi",
+                    location: "Nabeul, Tunisie"
+                },
+                footer: {
+                    copyright: "© 2026 Portfolio - Étudiante en Ingénierie Informatique @ IT Business School",
+                    made: "Conçu et développé avec 💜"
+                }
+            },
+            en: {
+                nav: {
+                    logo: "Portfolio",
+                    home: "Home",
+                    about: "About",
+                    education: "Education",
+                    skills: "Skills",
+                    projects: "Projects",
+                    services: "Services",
+                    contact: "Contact"
+                },
+                hero: {
+                    greeting: "Hello, I am",
+                    title: "Engineering Student",
+                    subtitle: "💻 Passionate Web Developer",
+                    description: "First-year engineering student in Computer Science at IT Business School, I design innovative and high-performance digital solutions. Passionate about web development and new technologies.",
+                    btn1: "View my project",
+                    btn2: "Contact me",
+                    btn3: "📄 Download my CV"
+                },
+                about: {
+                    title: "About Me",
+                    subtitle: "A passionate and creative developer",
+                    p1: "Currently in my first year of the engineering cycle in Computer Science at IT Business School, I specialize in full stack web development. My passion for technology has led me to explore various areas of computer science, from front-end to back-end development, including UI/UX design.",
+                    p2: "With a scientific baccalaureate, I chose to pursue my studies in computer engineering to transform my passion into professional expertise. I am constantly looking for new technical challenges and I love creating modern, intuitive and high-performance web applications.",
+                    p3: "Autonomous, rigorous and always curious to learn, I am ready to contribute to innovative projects and take on new professional challenges in the field of web development.",
+                    stat1: "Engineering Year",
+                    stat2: "Project Completed",
+                    stat3: "Technologies Mastered",
+                    stat4: "Motivation"
+                },
+                education: {
+                    title: "My Journey",
+                    date1: "2025 - Present",
+                    degree1: "🎓 Engineering Cycle in Computer Science - 1st year",
+                    school1: "IT Business School - Tunisia",
+                    desc1: "Comprehensive training in software engineering, web development, databases, algorithms and data structures. Learning modern technologies and participating in collaborative projects to develop innovative solutions.",
+                    date2: "2023 - 2025",
+                    degree2: "📚 Integrated Preparatory Class in Computer Science",
+                    school2: "IT Business School - Tunisia",
+                    desc2: "Intensive 2-year training in mathematics, algorithms, programming and engineering sciences. Preparation for engineering studies with learning the fundamentals of computer science and development of technical skills.",
+                    date3: "2023",
+                    degree3: "🏆 Scientific Baccalaureate",
+                    school3: "Section: Science",
+                    desc3: "Obtained the scientific baccalaureate. Specialization in sciences which confirmed my passion for technical and scientific fields, and prepared me for engineering studies in computer science."
+                },
+                skills: {
+                    title: "My Skills",
+                    frontend: "💻 Front-End Development",
+                    backend: "⚙️ Back-End Development",
+                    database: "🗄️ Databases",
+                    design: "🎨 Design & UI/UX",
+                    tools: "🛠️ Tools & Technologies",
+                    other: "📱 Other Skills",
+                    teamwork: "Teamwork"
+                },
+                projects: {
+                    title: "My Project",
+                    name: "Full Stack E-commerce Platform",
+                    desc: "Complete e-commerce application with authentication, product management, shopping cart, Stripe payment system, order management, customer reviews, and admin dashboard with statistics."
+                },
+                services: {
+                    title: "Services Offered",
+                    web: "Web Development",
+                    web_desc: "Creation of modern, responsive and optimized websites. Showcase sites, portfolios, landing pages with the latest web technologies.",
+                    app: "Web Applications",
+                    app_desc: "Development of custom web applications with intuitive user interfaces and modern features.",
+                    design: "UI/UX Design",
+                    design_desc: "Design of modern and intuitive interfaces focused on user experience with Figma.",
+                    responsive: "Responsive Design",
+                    responsive_desc: "Creation of adaptive designs that work perfectly on all devices (mobile, tablet, desktop).",
+                    maintenance: "Maintenance & Support",
+                    maintenance_desc: "Performance improvement, bug fixes and updating existing websites.",
+                    freelance: "Freelance Development",
+                    freelance_desc: "Available for freelance missions and one-time web development projects."
+                },
+                contact: {
+                    title: "Contact Me",
+                    location: "Nabeul, Tunisia"
+                },
+                footer: {
+                    copyright: "© 2026 Portfolio - Computer Engineering Student @ IT Business School",
+                    made: "Designed and developed with 💜"
+                }
+            }
+        };
+
+        let currentLang = 'fr';
+
+        function changeLanguage(lang) {
+            currentLang = lang;
+            
+            // Update active button
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            // Update all translatable elements
+            document.querySelectorAll('[data-i18n]').forEach(element => {
+                const key = element.getAttribute('data-i18n');
+                const keys = key.split('.');
+                let translation = translations[lang];
+                
+                keys.forEach(k => {
+                    translation = translation[k];
+                });
+                
+                element.textContent = translation;
+            });
+            
+            // Update HTML lang attribute
+            document.documentElement.lang = lang;
+        }
+
+        // CV Download function
+        function downloadCV() {
+            window.open('CV-Senda-Denguir.pdf', '_blank');
+        }
+
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (!href || href === '#') return;
+                
+                e.preventDefault();
+                const target = document.querySelector(href);
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Intersection Observer for fade-in animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        // Active navigation highlight
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('nav a[href^="#"]');
+
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (scrollY >= (sectionTop - 200)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                const href = link.getAttribute('href');
+                if (href && href.slice(1) === current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Typing effect for hero section
+        const typingTexts = {
+            fr: [
+                '💻 Développeuse Web Full Stack',
+                '🎨 Passionnée par le Design UI/UX',
+                '🚀 Créatrice de Solutions Digitales',
+                '📱 Spécialiste du Responsive Design'
+            ],
+            en: [
+                '💻 Full Stack Web Developer',
+                '🎨 Passionate about UI/UX Design',
+                '🚀 Creator of Digital Solutions',
+                '📱 Responsive Design Specialist'
+            ]
+        };
+
+        let textIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        const typingText = document.querySelector('.typing-text');
+
+        function typeEffect() {
+            const currentTexts = typingTexts[currentLang];
+            const currentText = currentTexts[textIndex];
+            
+            if (isDeleting) {
+                typingText.textContent = currentText.substring(0, charIndex - 1);
+                charIndex--;
+            } else {
+                typingText.textContent = currentText.substring(0, charIndex + 1);
+                charIndex++;
+            }
+
+            if (!isDeleting && charIndex === currentText.length) {
+                isDeleting = true;
+                setTimeout(typeEffect, 2000);
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                textIndex = (textIndex + 1) % currentTexts.length;
+                setTimeout(typeEffect, 500);
+            } else {
+                setTimeout(typeEffect, isDeleting ? 50 : 100);
+            }
+        }
+
+        // Start typing effect after page loads
+        window.addEventListener('load', () => {
+            setTimeout(typeEffect, 1000);
+        });
+    </script>
+</body>
+</html>
